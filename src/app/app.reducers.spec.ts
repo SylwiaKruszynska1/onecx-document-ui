@@ -8,8 +8,11 @@ jest.mock('ngrx-store-localstorage', () => ({
 }))
 
 jest.mock('@onecx/ngrx-accelerator', () => ({
-  oneCxReducer: 'ONE_CX_REDUCER',
   lazyLoadingMergeReducer: 'LAZY_LOADING_MERGE_REDUCER'
+}))
+
+jest.mock('@onecx/ngrx-integration-interface', () => ({
+  oneCxReducer: 'ONE_CX_REDUCER'
 }))
 
 import { localStorageSyncReducer, metaReducers, reducers } from './app.reducers'

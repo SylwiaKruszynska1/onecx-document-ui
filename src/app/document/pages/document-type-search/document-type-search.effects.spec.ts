@@ -61,13 +61,13 @@ describe('DocumentTypeSearchEffects', () => {
     await TestBed.configureTestingModule({
       providers: [
         DocumentTypeSearchEffects,
-        provideRouter([]),
-        provideMockStore({}),
-        provideMockActions(() => actions$),
         provideAppStateServiceMock(),
-        { provide: Router, useValue: router },
+        provideMockActions(() => actions$),
+        provideMockStore({}),
+        provideRouter([]),
         { provide: DocumentTypeControllerAPIService, useValue: documentTypeService },
-        { provide: PortalMessageService, useValue: messageService }
+        { provide: PortalMessageService, useValue: messageService },
+        { provide: Router, useValue: router }
       ]
     }).compileComponents()
 

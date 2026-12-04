@@ -1,26 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { ReactiveFormsModule } from '@angular/forms'
-import { NoopAnimationsModule } from '@angular/platform-browser/animations'
+import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { ActivatedRoute, Router } from '@angular/router'
-import { LetDirective } from '@ngrx/component'
 import { ofType } from '@ngrx/effects'
-import { Store, StoreModule } from '@ngrx/store'
+import { Store } from '@ngrx/store'
 import { MockStore, provideMockStore } from '@ngrx/store/testing'
 import { TranslateService } from '@ngx-translate/core'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 import { firstValueFrom } from 'rxjs'
 
-import { DatePickerModule } from 'primeng/datepicker'
-import { SelectModule } from 'primeng/select'
-import { InputTextModule } from 'primeng/inputtext'
-import { MultiSelectModule } from 'primeng/multiselect'
-import { TooltipModule } from 'primeng/tooltip'
-
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { provideAppStateServiceMock, provideUserServiceMock } from '@onecx/angular-integration-interface/mocks'
 import {
-  AngularAcceleratorModule,
   ColumnType,
   InteractiveDataViewComponentState,
   providePortalDialogService,
@@ -29,7 +20,6 @@ import {
 import { AlwaysGrantPermissionChecker, HAS_PERMISSION_CHECKER, providePermissionService } from '@onecx/angular-utils'
 import { UserService } from '@onecx/angular-integration-interface'
 
-import { DocumentSearchCriteriaComponent } from './components/document-search-criteria/document-search-criteria.component'
 import { DocumentSearchActions } from './document-search.actions'
 import { documentSearchColumns } from './document-search.columns'
 import { DocumentSearchComponent } from './document-search.component'
@@ -109,35 +99,23 @@ describe('DocumentSearchComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        DocumentSearchComponent,
-        DocumentSearchCriteriaComponent,
-        AngularAcceleratorModule,
-        LetDirective,
-        ReactiveFormsModule,
-        StoreModule.forRoot({}),
-        TranslateTestingModule.withTranslations({
-          de: require('./src/assets/i18n/de.json'),
-          en: require('./src/assets/i18n/en.json')
-        }).withDefaultLanguage('en'),
-        NoopAnimationsModule,
-        DatePickerModule,
-        SelectModule,
-        InputTextModule,
-        MultiSelectModule,
-        TooltipModule
-      ],
+      imports: [DocumentSearchComponent],
       providers: [
+        provideAppStateServiceMock(),
         provideHttpClient(),
         provideHttpClientTesting(),
-        providePermissionService(),
+        provideNoopAnimations(),
         provideMockStore({
           initialState: { document: { search: initialState } }
         }),
+        providePermissionService(),
         providePortalDialogService(),
-        { provide: ActivatedRoute, useValue: mockActivatedRoute },
+        ...provideTranslateTestingService({
+          de: require('./src/assets/i18n/de.json'),
+          en: require('./src/assets/i18n/en.json')
+        }),
         provideUserServiceMock(),
-        provideAppStateServiceMock(),
+        { provide: ActivatedRoute, useValue: mockActivatedRoute },
         {
           provide: HAS_PERMISSION_CHECKER,
           useClass: AlwaysGrantPermissionChecker

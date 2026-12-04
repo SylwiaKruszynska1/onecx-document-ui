@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core'
+import { Injectable, inject } from '@angular/core'
 import { Router } from '@angular/router'
 import { Actions, createEffect, ofType } from '@ngrx/effects'
 import { concatLatestFrom } from '@ngrx/operators'
@@ -28,12 +28,10 @@ import {
 
 @Injectable()
 export class DocumentCreateEffects {
-  constructor(
-    private readonly actions$: Actions,
-    private readonly store: Store,
-    private readonly router: Router,
-    private readonly messageService: PortalMessageService
-  ) {}
+  private readonly actions$ = inject(Actions)
+  private readonly messageService = inject(PortalMessageService)
+  private readonly router = inject(Router)
+  private readonly store = inject(Store)
 
   navigatedToCreatePage$ = createEffect(() => {
     return this.actions$.pipe(

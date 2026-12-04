@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core'
+import { Injectable, inject } from '@angular/core'
 import { Router } from '@angular/router'
 import { Actions, createEffect, ofType } from '@ngrx/effects'
 import { routerNavigatedAction } from '@ngrx/router-store'
@@ -14,13 +14,11 @@ import { DocumentTypeSearchComponent } from './document-type-search.component'
 
 @Injectable()
 export class DocumentTypeSearchEffects {
-  constructor(
-    private readonly actions$: Actions,
-    private readonly documentTypeService: DocumentTypeControllerAPIService,
-    private readonly router: Router,
-    private readonly messageService: PortalMessageService,
-    private readonly appStateService: AppStateService
-  ) {}
+  private readonly actions$ = inject(Actions)
+  private readonly appStateService = inject(AppStateService)
+  private readonly documentTypeService = inject(DocumentTypeControllerAPIService)
+  private readonly messageService = inject(PortalMessageService)
+  private readonly router = inject(Router)
 
   loadOnNavigation$ = createEffect(() => {
     return this.actions$.pipe(

@@ -56,16 +56,16 @@ describe('DocumentCreateOperationsEffects', () => {
     await TestBed.configureTestingModule({
       providers: [
         DocumentCreateOperationsEffects,
-        provideRouter([]),
+        provideAppStateServiceMock(),
         provideMockActions(() => actions$),
         provideMockStore({
           initialState: { document: { operations: operationsInitialState } }
         }),
-        provideAppStateServiceMock(),
+        provideRouter([]),
         { provide: DocumentControllerAPIService, useValue: documentService },
         { provide: DocumentTypeControllerAPIService, useValue: documentTypeService },
-        { provide: SupportedMimeTypeControllerAPIService, useValue: mimeTypeService },
-        { provide: ExternalFileHandlerService, useValue: uploaderService }
+        { provide: ExternalFileHandlerService, useValue: uploaderService },
+        { provide: SupportedMimeTypeControllerAPIService, useValue: mimeTypeService }
       ]
     })
 

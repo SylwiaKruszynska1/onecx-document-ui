@@ -1,7 +1,8 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "types": ["jest", "node"]
+    "types": ["jest", "node"],
+    "moduleResolution": "bundler"
   },
   "files": ["setup-jest.ts"],
   "include": ["src/**/*.spec.ts", "src/**/*.harness.ts", "src/**/*.d.ts"],

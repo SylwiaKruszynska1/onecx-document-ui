@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core'
+import { Injectable, inject } from '@angular/core'
 import { ActivatedRoute, Router } from '@angular/router'
 import { Actions, createEffect, ofType } from '@ngrx/effects'
 import { concatLatestFrom } from '@ngrx/operators'
@@ -23,17 +23,15 @@ import { documentSearchSelectors, selectDocumentSearchViewModel } from './docume
 
 @Injectable()
 export class DocumentSearchEffects {
-  constructor(
-    private readonly actions$: Actions,
-    private readonly route: ActivatedRoute,
-    private readonly documentService: DocumentControllerAPIService,
-    private readonly router: Router,
-    private readonly store: Store,
-    private readonly messageService: PortalMessageService,
-    private readonly exportDataService: ExportDataService,
-    private readonly documentTypeService: DocumentTypeControllerAPIService,
-    private readonly portalDialogService: PortalDialogService
-  ) {}
+  private readonly actions$ = inject(Actions)
+  private readonly documentService = inject(DocumentControllerAPIService)
+  private readonly documentTypeService = inject(DocumentTypeControllerAPIService)
+  private readonly exportDataService = inject(ExportDataService)
+  private readonly messageService = inject(PortalMessageService)
+  private readonly portalDialogService = inject(PortalDialogService)
+  private readonly route = inject(ActivatedRoute)
+  private readonly router = inject(Router)
+  private readonly store = inject(Store)
 
   syncParamsToUrl$ = createEffect(
     () => {
@@ -104,7 +102,7 @@ export class DocumentSearchEffects {
             { key: 'DOCUMENT_DETAILS.DELETE.CONFIRM', icon: PrimeIcons.CHECK },
             { key: 'DOCUMENT_DETAILS.DELETE.CANCEL', icon: PrimeIcons.TIMES }
           )
-          .pipe(map((state): [DialogState<unknown>, string] => [state, id]))
+          .pipe(map((state): [DialogState<unknown> | null, string] => [state, id]))
       ),
       switchMap(([dialogResult, id]) => {
         if (!dialogResult || dialogResult.button === 'secondary') {

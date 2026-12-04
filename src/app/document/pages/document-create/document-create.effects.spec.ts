@@ -40,11 +40,11 @@ describe('DocumentCreateEffects', () => {
     await TestBed.configureTestingModule({
       providers: [
         DocumentCreateEffects,
-        provideRouter([]),
         provideMockActions(() => actions$),
         provideMockStore({
           initialState: { document: { create: initialState } }
         }),
+        provideRouter([]),
         { provide: PortalMessageService, useValue: messageService }
       ]
     })

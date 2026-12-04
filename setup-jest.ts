@@ -10,6 +10,10 @@ if (globalObj.ngJest) {
   delete globalObj.ngJest
 }
 
+globalThis.postMessage = ((message: unknown) => {
+  globalThis.dispatchEvent(new MessageEvent('message', { data: message }))
+}) as typeof globalThis.postMessage
+
 /* eslint-disable @typescript-eslint/no-empty-function */
 globalThis.ResizeObserver = class {
   observe() {}

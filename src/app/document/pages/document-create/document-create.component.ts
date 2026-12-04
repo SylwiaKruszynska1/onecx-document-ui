@@ -1,6 +1,6 @@
 import { AsyncPipe } from '@angular/common'
 import { PortalPageComponent } from '@onecx/angular-utils'
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core'
 import { Store } from '@ngrx/store'
 import { TranslateModule, TranslateService } from '@ngx-translate/core'
 import { LetDirective } from '@ngrx/component'
@@ -46,6 +46,10 @@ import {
   styleUrls: ['./document-create.component.scss']
 })
 export class DocumentCreateComponent implements OnInit {
+  private readonly breadcrumbService = inject(BreadcrumbService)
+  private readonly store = inject(Store)
+  private readonly translateService = inject(TranslateService)
+
   readonly steps = DocumentCreateStep
   stepsModel: MenuItem[] = []
   viewModel$: Observable<DocumentCreateViewModel>
@@ -53,11 +57,7 @@ export class DocumentCreateComponent implements OnInit {
   mimeTypes$: Observable<SelectItem[]>
   canGoNextFromAttachments$: Observable<boolean>
 
-  constructor(
-    private readonly store: Store,
-    private readonly breadcrumbService: BreadcrumbService,
-    private readonly translateService: TranslateService
-  ) {
+  constructor() {
     this.viewModel$ = this.store.select(selectDocumentCreateViewModel)
     this.documentTypes$ = this.store.select(selectCreateDocumentTypes)
     this.mimeTypes$ = this.store.select(selectCreateMimeTypes)

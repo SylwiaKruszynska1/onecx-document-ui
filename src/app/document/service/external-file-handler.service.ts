@@ -1,5 +1,5 @@
 import { HttpBackend, HttpClient } from '@angular/common/http'
-import { Injectable } from '@angular/core'
+import { Injectable, inject } from '@angular/core'
 import { Observable, throwError } from 'rxjs'
 import { catchError, map, retry } from 'rxjs/operators'
 
@@ -9,9 +9,11 @@ import { AttachmentPresignedUrlResponse } from 'src/app/shared/generated'
   providedIn: 'root'
 })
 export class ExternalFileHandlerService {
+  private readonly handler = inject(HttpBackend)
+
   private readonly httpClient: HttpClient
 
-  constructor(private readonly handler: HttpBackend) {
+  constructor() {
     this.httpClient = new HttpClient(this.handler)
   }
 

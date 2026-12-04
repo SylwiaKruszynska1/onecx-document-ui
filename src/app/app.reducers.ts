@@ -2,7 +2,8 @@ import { routerReducer } from '@ngrx/router-store'
 import { ActionReducer, ActionReducerMap, MetaReducer } from '@ngrx/store'
 import { localStorageSync } from 'ngrx-store-localstorage'
 
-import { lazyLoadingMergeReducer, oneCxReducer } from '@onecx/ngrx-accelerator'
+import { lazyLoadingMergeReducer } from '@onecx/ngrx-accelerator'
+import { oneCxReducer } from '@onecx/ngrx-integration-interface'
 
 import { State } from './app.state'
 

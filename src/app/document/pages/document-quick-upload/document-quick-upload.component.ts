@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core'
 import { AsyncPipe } from '@angular/common'
 import { FormControl, FormGroup, ReactiveFormsModule, UntypedFormGroup, Validators } from '@angular/forms'
 import { ActivatedRoute, Router } from '@angular/router'
@@ -54,6 +54,12 @@ enum SortOrder {
   styleUrls: ['./document-quick-upload.component.scss']
 })
 export class DocumentQuickUploadComponent implements OnInit, OnDestroy {
+  private readonly activeRoute = inject(ActivatedRoute)
+  private readonly breadcrumbService = inject(BreadcrumbService)
+  private readonly router = inject(Router)
+  private readonly store = inject(Store)
+  private readonly subs = new Subscription()
+
   sortOrder = -1
   rowsPerPage = 10
   rowsPerPageOptions = [10, 20, 50]
@@ -68,16 +74,8 @@ export class DocumentQuickUploadComponent implements OnInit, OnDestroy {
   sortField = ''
   layout: 'list' | 'grid' | 'table' = 'grid'
 
-  private readonly subs = new Subscription()
   public attachmentsData: RowListGridData[] = []
   readonly formatBytes = formatBytes
-
-  constructor(
-    private readonly router: Router,
-    private readonly activeRoute: ActivatedRoute,
-    private readonly breadcrumbService: BreadcrumbService,
-    private readonly store: Store
-  ) {}
 
   ngOnInit(): void {
     this.documentQuickUploadForm = new FormGroup({

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core'
+import { Injectable, inject } from '@angular/core'
 import { ActivatedRoute, Router } from '@angular/router'
 import { Actions, createEffect, ofType } from '@ngrx/effects'
 import { concatLatestFrom } from '@ngrx/operators'
@@ -25,19 +25,16 @@ import { AttachmentFile } from '../types/document-create.types'
 
 @Injectable({ providedIn: 'root' })
 export class DocumentCreateOperationsEffects {
-  constructor(
-    private readonly actions$: Actions,
-    private readonly store: Store,
-    private readonly documentService: DocumentControllerAPIService,
-    private readonly documentTypeService: DocumentTypeControllerAPIService,
-    private readonly supportedMimeTypeService: SupportedMimeTypeControllerAPIService,
-    private readonly uploaderService: ExternalFileHandlerService,
-    private readonly router: Router,
-    private readonly activatedRoute: ActivatedRoute,
-    private readonly appStateService: AppStateService
-  ) {}
-
+  private readonly actions$ = inject(Actions)
+  private readonly activatedRoute = inject(ActivatedRoute)
+  private readonly appStateService = inject(AppStateService)
+  private readonly documentService = inject(DocumentControllerAPIService)
+  private readonly documentTypeService = inject(DocumentTypeControllerAPIService)
   private readonly referenceDataPaths = ['quick-upload', 'create-document']
+  private readonly router = inject(Router)
+  private readonly store = inject(Store)
+  private readonly supportedMimeTypeService = inject(SupportedMimeTypeControllerAPIService)
+  private readonly uploaderService = inject(ExternalFileHandlerService)
 
   loadReferenceDataOnRouteEnter$ = createEffect(() => {
     return this.actions$.pipe(

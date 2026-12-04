@@ -75,16 +75,16 @@ describe('DocumentDetailsEffects', () => {
     await TestBed.configureTestingModule({
       providers: [
         DocumentDetailsEffects,
-        provideRouter([]),
+        provideMockActions(() => actions$),
         provideMockStore({
           initialState: { document: { details: initialState } }
         }),
-        provideMockActions(() => actions$),
-        { provide: Router, useValue: router },
+        provideRouter([]),
         { provide: DocumentControllerAPIService, useValue: documentService },
-        { provide: PortalMessageService, useValue: messageService },
+        { provide: ExternalFileHandlerService, useValue: fileHandlerService },
         { provide: PortalDialogService, useValue: portalDialogService },
-        { provide: ExternalFileHandlerService, useValue: fileHandlerService }
+        { provide: PortalMessageService, useValue: messageService },
+        { provide: Router, useValue: router }
       ]
     }).compileComponents()
 
@@ -858,7 +858,7 @@ describe('DocumentDetailsEffects', () => {
         id: 'doc-1'
       } as any)
       store.refreshState()
-      portalDialogService.openDialog.mockReturnValue(of(null as any))
+      portalDialogService.openDialog.mockReturnValue(of(null))
 
       effects.deleteButtonClicked$.pipe(take(1)).subscribe((action) => {
         expect(action).toEqual(DocumentDetailsActions.deleteDocumentCancelled())
@@ -871,7 +871,7 @@ describe('DocumentDetailsEffects', () => {
 
   describe('cancelButtonClickedDirty$ null dialogResult branch', () => {
     it('should dispatch cancelEditBackClicked when dialogResult is null', (done) => {
-      portalDialogService.openDialog.mockReturnValue(of(null as any))
+      portalDialogService.openDialog.mockReturnValue(of(null))
 
       effects.cancelButtonClickedDirty$.pipe(take(1)).subscribe((action) => {
         expect(action).toEqual(DocumentDetailsActions.cancelEditBackClicked())
@@ -896,8 +896,8 @@ describe('DocumentDetailsEffects', () => {
       store.refreshState()
     })
 
-    it('should dispatch retryFileUploadCanceled when dialog is canceled', (done) => {
-      portalDialogService.openDialog.mockReturnValue(of(null as any))
+    it('should dispatch retryFileUploadCanceled when dialog creation fails', (done) => {
+      portalDialogService.openDialog.mockReturnValue(of(null))
 
       effects.retryFileUpload$.pipe(take(1)).subscribe((action) => {
         expect(action).toEqual(DocumentDetailsActions.retryFileUploadCanceled())

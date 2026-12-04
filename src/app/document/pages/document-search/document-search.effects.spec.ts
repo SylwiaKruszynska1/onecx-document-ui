@@ -99,20 +99,19 @@ describe('DocumentSearchEffects', () => {
     await TestBed.configureTestingModule({
       providers: [
         DialogService,
-        { provide: PortalDialogService, useValue: portalDialogSpy },
         DocumentSearchEffects,
-        // provideRouter([]),
-        provideMockStore({ initialState: { documentSearch: initialState } }),
         provideMockActions(() => actions$),
+        provideMockStore({ initialState: { documentSearch: initialState } }),
         { provide: ActivatedRoute, useValue: route },
-        { provide: Router, useValue: router },
         { provide: DocumentControllerAPIService, useValue: documentService },
         {
           provide: DocumentTypeControllerAPIService,
           useValue: documentTypeService
         },
+        { provide: ExportDataService, useValue: exportDataService },
+        { provide: PortalDialogService, useValue: portalDialogSpy },
         { provide: PortalMessageService, useValue: messageService },
-        { provide: ExportDataService, useValue: exportDataService }
+        { provide: Router, useValue: router }
       ]
     }).compileComponents()
 

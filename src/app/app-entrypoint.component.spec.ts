@@ -1,4 +1,7 @@
+import { TestBed } from '@angular/core/testing'
+import { provideRouter } from '@angular/router'
 import { TranslateService } from '@ngx-translate/core'
+import { provideAppStateServiceMock } from '@onecx/angular-integration-interface/mocks'
 import { PrimeNG } from 'primeng/config'
 import { of, Subject } from 'rxjs'
 
@@ -28,7 +31,17 @@ describe('AppEntrypointComponent', () => {
       setTranslation: jest.fn()
     } as unknown as jest.Mocked<PrimeNG>
 
-    component = new AppEntrypointComponent(translateService, primeNgConfig)
+    TestBed.configureTestingModule({
+      imports: [AppEntrypointComponent],
+      providers: [
+        provideAppStateServiceMock(),
+        provideRouter([]),
+        { provide: PrimeNG, useValue: primeNgConfig },
+        { provide: TranslateService, useValue: translateService }
+      ]
+    })
+
+    component = TestBed.createComponent(AppEntrypointComponent).componentInstance
   })
 
   it('should set PrimeNG translation when language change event is emitted', () => {

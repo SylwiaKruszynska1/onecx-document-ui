@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common'
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core'
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms'
 import { LetDirective } from '@ngrx/component'
 import { Store } from '@ngrx/store'
@@ -12,7 +12,7 @@ import { DialogModule } from 'primeng/dialog'
 import { FloatLabelModule } from 'primeng/floatlabel'
 import { InputTextModule } from 'primeng/inputtext'
 import { PrimeIcons } from 'primeng/api'
-import { Textarea } from 'primeng/inputtextarea'
+import { Textarea } from 'primeng/textarea'
 
 import {
   Action,
@@ -51,6 +51,10 @@ import { documentTypeSearchColumns } from './document-type-search.columns'
   templateUrl: './document-type-search.component.html'
 })
 export class DocumentTypeSearchComponent implements OnInit {
+  private readonly breadcrumbService = inject(BreadcrumbService)
+  private readonly formBuilder = inject(FormBuilder)
+  private readonly store = inject(Store)
+
   viewModel$: Observable<DocumentTypeSearchViewModel>
   defaultDataSortDirection: DataSortDirection
   headerActions$: Observable<Action[]>
@@ -58,11 +62,7 @@ export class DocumentTypeSearchComponent implements OnInit {
   searchForm: FormGroup
   public displayedColumnKeys: string[] = []
 
-  constructor(
-    private readonly breadcrumbService: BreadcrumbService,
-    private readonly store: Store,
-    private readonly formBuilder: FormBuilder
-  ) {
+  constructor() {
     this.viewModel$ = this.store.select(selectDocumentTypeSearchViewModel)
     this.defaultDataSortDirection = DataSortDirection.NONE
     this.headerActions$ = this.buildHeaderActions()

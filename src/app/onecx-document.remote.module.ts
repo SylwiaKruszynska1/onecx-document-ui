@@ -1,4 +1,4 @@
-import { HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { DoBootstrap, inject, Injector, isDevMode, NgModule, provideAppInitializer } from '@angular/core'
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
 import { Router, RouterModule, Routes } from '@angular/router'
@@ -6,7 +6,7 @@ import { Actions, EffectsModule, EffectSources, EffectsRunner } from '@ngrx/effe
 import { StoreRouterConnectingModule } from '@ngrx/router-store'
 import { StoreModule } from '@ngrx/store'
 import { StoreDevtoolsModule } from '@ngrx/store-devtools'
-import { TranslateLoader, TranslateModule } from '@ngx-translate/core'
+import { provideMissingTranslationHandler, provideTranslateLoader, provideTranslateService } from '@ngx-translate/core'
 
 import { AngularAuthModule } from '@onecx/angular-auth'
 import { provideNavigatedEventStoreConnector } from '@onecx/ngrx-integration-interface'
@@ -14,11 +14,12 @@ import { createAppEntrypoint, initializeRouter, startsWith } from '@onecx/angula
 import { AppStateService, ConfigurationService } from '@onecx/angular-integration-interface'
 import { AngularAcceleratorModule } from '@onecx/angular-accelerator'
 import {
-  createTranslateLoader,
+  MultiLanguageMissingTranslationHandler,
+  OnecxTranslateLoader,
   providePermissionService,
-  provideThemeConfig,
   provideTranslationPathFromMeta
 } from '@onecx/angular-utils'
+import { provideThemeConfig } from '@onecx/angular-utils/theme/primeng'
 
 import { AppEntrypointComponent } from './app-entrypoint.component'
 import { metaReducers, reducers } from './app.reducers'
@@ -46,15 +47,6 @@ export const routes: Routes = [
     AppEntrypointComponent,
     AngularAcceleratorModule,
     RouterModule.forRoot(routes),
-    TranslateModule.forRoot({
-      extend: true,
-      isolate: false,
-      loader: {
-        provide: TranslateLoader,
-        useFactory: createTranslateLoader,
-        deps: [HttpClient, AppStateService]
-      }
-    }),
     BrowserAnimationsModule,
     AngularAuthModule,
     StoreModule.forRoot(reducers, { metaReducers }),
@@ -70,20 +62,25 @@ export const routes: Routes = [
   ],
   exports: [],
   providers: [
-    {
-      provide: Configuration,
-      useFactory: apiConfigProvider,
-      deps: [ConfigurationService, AppStateService]
-    },
     provideAppInitializer(() => {
       const initializerFn = initializeRouter(inject(Router), inject(AppStateService))
       return initializerFn()
     }),
-    providePermissionService(),
-    provideTranslationPathFromMeta(import.meta.url, 'assets/i18n/'),
     provideHttpClient(withInterceptorsFromDi()),
+    provideNavigatedEventStoreConnector(),
+    providePermissionService(),
     provideThemeConfig(),
-    provideNavigatedEventStoreConnector()
+    provideTranslationPathFromMeta(import.meta.url, 'assets/i18n/'),
+    provideTranslateService({
+      defaultLanguage: 'en',
+      loader: provideTranslateLoader(OnecxTranslateLoader),
+      missingTranslationHandler: provideMissingTranslationHandler(MultiLanguageMissingTranslationHandler)
+    }),
+    {
+      provide: Configuration,
+      useFactory: apiConfigProvider,
+      deps: [ConfigurationService, AppStateService]
+    }
   ]
 })
 export class OneCXDocumentModule implements DoBootstrap {

@@ -1,25 +1,18 @@
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms'
-import { NoopAnimationsModule } from '@angular/platform-browser/animations'
+import { FormBuilder } from '@angular/forms'
+import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { ActivatedRoute } from '@angular/router'
-import { LetDirective } from '@ngrx/component'
-import { Store, StoreModule } from '@ngrx/store'
+import { Store } from '@ngrx/store'
 import { MockStore, provideMockStore } from '@ngrx/store/testing'
 import { TranslateService } from '@ngx-translate/core'
-import { TranslateTestingModule } from 'ngx-translate-testing'
-
-import { ButtonModule } from 'primeng/button'
-import { CheckboxModule } from 'primeng/checkbox'
-import { DialogModule } from 'primeng/dialog'
 import { DialogService } from 'primeng/dynamicdialog'
-import { InputTextModule } from 'primeng/inputtext'
-import { Textarea } from 'primeng/inputtextarea'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { provideAppStateServiceMock, provideUserServiceMock } from '@onecx/angular-integration-interface/mocks'
 import {
-  AngularAcceleratorModule,
+  BreadcrumbService,
   InteractiveDataViewComponentState,
   providePortalDialogService,
   RowListGridData,
@@ -63,35 +56,25 @@ describe('DocumentTypeSearchComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        DocumentTypeSearchComponent,
-        AngularAcceleratorModule,
-        LetDirective,
-        ReactiveFormsModule,
-        StoreModule.forRoot({}),
-        TranslateTestingModule.withTranslations({
-          de: require('./src/assets/i18n/de.json'),
-          en: require('./src/assets/i18n/en.json')
-        }).withDefaultLanguage('en'),
-        NoopAnimationsModule,
-        ButtonModule,
-        CheckboxModule,
-        DialogModule,
-        InputTextModule,
-        Textarea
-      ],
+      imports: [DocumentTypeSearchComponent],
       providers: [
-        { provide: ActivatedRoute, useValue: mockActivatedRoute },
         DialogService,
+        FormBuilder,
+        provideAppStateServiceMock(),
         provideHttpClient(),
         provideHttpClientTesting(),
+        provideNoopAnimations(),
         provideMockStore({
           initialState: { document: { documentTypes: initialState } }
         }),
-        FormBuilder,
         providePortalDialogService(),
+        ...provideTranslateTestingService({
+          de: require('./src/assets/i18n/de.json'),
+          en: require('./src/assets/i18n/en.json')
+        }),
         provideUserServiceMock(),
-        provideAppStateServiceMock(),
+        { provide: ActivatedRoute, useValue: mockActivatedRoute },
+        { provide: BreadcrumbService, useValue: { setItems: jest.fn() } },
         {
           provide: HAS_PERMISSION_CHECKER,
           useExisting: UserService
