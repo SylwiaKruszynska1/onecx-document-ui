@@ -43,7 +43,7 @@ describe('DocumentDetailsComponent', () => {
         provideMockStore({
           initialState: { document: { details: initialState } }
         }),
-        ...provideTranslateTestingService({
+        provideTranslateTestingService({
           de: require('./src/assets/i18n/de.json'),
           en: require('./src/assets/i18n/en.json')
         }),

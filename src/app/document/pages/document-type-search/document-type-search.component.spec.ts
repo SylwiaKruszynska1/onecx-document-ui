@@ -66,7 +66,7 @@ describe('DocumentTypeSearchComponent', () => {
           initialState: { document: { documentTypes: initialState } }
         }),
         providePortalDialogService(),
-        ...provideTranslateTestingService({
+        provideTranslateTestingService({
           de: require('./src/assets/i18n/de.json'),
           en: require('./src/assets/i18n/en.json')
         }),
