@@ -83,7 +83,7 @@ export const routes: Routes = [
     }
   ]
 })
-export class OnecxDocumentUiModule implements DoBootstrap {
+export class OneCXDocumentModule implements DoBootstrap {
   constructor(private readonly injector: Injector) {}
 
   ngDoBootstrap(): void {
